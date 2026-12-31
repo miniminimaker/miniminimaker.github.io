@@ -288,7 +288,7 @@
                 }
 
                 if (Object.keys(this.dataBySheet).length === 0) {
-                    this.showState('<i class="fa-solid fa-circle-notch fa-spin text-2xl text-vaccent"></i>', 'Loading data, please wait...｜極速讀取中...');
+                    this.showState('<i class="fa-solid fa-circle-notch fa-spin text-2xl text-vaccent"></i>', 'Loading data, please wait…｜讀取資料請稍後...');
                 } else {
                     const syncEl = document.getElementById('sync-status');
                     if (syncEl) syncEl.classList.remove('hidden');
@@ -310,7 +310,7 @@
                 } catch (err) {
                     console.error(err);
                     if (Object.keys(this.dataBySheet).length === 0) {
-                        this.showState('<i class="fa-solid fa-triangle-exclamation text-rose-600 text-3xl"></i>', 'Data load failed. Please check Apps Script access permission ("Anyone").｜讀取失敗，請確認 Apps Script 存取權限為「所有人」。');
+                        this.showState('<i class="fa-solid fa-triangle-exclamation text-rose-600 text-3xl"></i>', 'Data load failed. Please refresh.｜讀取失敗，請重新整理。');
                     }
                 } finally {
                     const syncEl = document.getElementById('sync-status');
