@@ -215,7 +215,7 @@
                 }
 
                 try {
-                    const res = await fetch(CONFIG.APPS_SCRIPT_URL);
+                    const res = await fetch(https://script.google.com/macros/s/AKfycbyrH26ND8b5Taz1yK8xrikBRgCBYYW57eCqVmLsZr0xIz2FItvd3GTZm3Bx7QEb7YouTg/exec);
                     if (!res.ok) throw new Error('Network error');
                     const rawResults = await res.json();
                     const results = this.normalizeResults(rawResults);
