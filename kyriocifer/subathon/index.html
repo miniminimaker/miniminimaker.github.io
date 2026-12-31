@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🔥 Kyrio Cifer's Subathon Archive</title>
+    <title>Kyrio Cifer's Subathon Archive</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -75,7 +75,7 @@
             </a>
             <div class="flex flex-col">
                 <h1 class="text-[18px] sm:text-[20px] font-bold vtext dark:dark-mode-text leading-[1.25] flex items-center">
-                    <span>🔥 Kyrio Cifer's Subathon Archive</span>
+                    <span>Kyrio Cifer's Subathon Archive</span>
                 </h1>
                 <p class="text-[12px] font-normal vmuted dark:dark-mode-muted mt-[4px] leading-[1.4]">
                     ‒‒‒‒‒ Made with ♡ by <a href="https://x.com/miniminimaker" target="_blank" class="text-vaccent hover:opacity-80 transition-opacity">miniminimaker</a>
@@ -150,15 +150,41 @@
         const CONFIG = {
             APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyrH26ND8b5Taz1yK8xrikBRgCBYYW57eCqVmLsZr0xIz2FItvd3GTZm3Bx7QEb7YouTg/exec",
             REFRESH_INTERVAL: 60 * 1000,
-            CACHE_KEY: "kyrio_subathon_apps_v2"
+            CACHE_KEY: "kyrio_subathon_apps_v3"
         };
 
-        function sortSheetNames(names) {
-            return [...names].sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+        function parseSheetOrderMeta(name) {
+            const years = [...String(name).matchAll(/\b(19|20)\d{2}\b/g)].map(m => Number(m[0]));
+            const maxYear = years.length > 0 ? Math.max(...years) : 0;
+            const isMini = /\b(mini|short|small)\b|小|短/i.test(name);
+            const dates = [...String(name).matchAll(/\b(\d{1,2})[./-](\d{1,2})\b/g)].map(m => Number(m[1]) * 100 + Number(m[2]));
+            const maxDate = dates.length > 0 ? Math.max(...dates) : 0;
+            return { maxYear, isMini, maxDate, name };
+        }
+
+        function sortSheetNames(names, orderMap = {}) {
+            const indexMap = new Map();
+            Object.keys(orderMap || {}).forEach((k, idx) => indexMap.set(k, idx));
+
+            return [...names].sort((a, b) => {
+                const ma = parseSheetOrderMeta(a);
+                const mb = parseSheetOrderMeta(b);
+
+                if (ma.maxYear !== mb.maxYear) return mb.maxYear - ma.maxYear;
+                if (ma.isMini !== mb.isMini) return ma.isMini ? -1 : 1;
+                if (ma.maxDate !== mb.maxDate) return mb.maxDate - ma.maxDate;
+
+                const ia = indexMap.has(a) ? indexMap.get(a) : Number.MAX_SAFE_INTEGER;
+                const ib = indexMap.has(b) ? indexMap.get(b) : Number.MAX_SAFE_INTEGER;
+                if (ia !== ib) return ia - ib;
+
+                return b.localeCompare(a, undefined, { numeric: true });
+            });
         }
 
         const app = {
             dataBySheet: {},
+            sheetOrderMap: {},
             sheets: [],
             currentSheetFilter: null,
             searchQuery: "",
@@ -179,14 +205,21 @@
 
             normalizeResults: function(rawResults) {
                 const results = {};
-                Object.keys(rawResults || {}).forEach(sheetName => {
+                const orderMap = {};
+                const keys = Object.keys(rawResults || {});
+
+                keys.forEach((sheetName, idx) => {
+                    orderMap[sheetName] = idx;
                     results[sheetName] = (rawResults[sheetName] || []).map(item => ({
                         ...item,
+                        noteEn: (item.noteEn || item.note_en || '').trim(),
+                        noteZh: (item.noteZh || item.note_zh || '').trim(),
                         sheetName,
-                        rawString: `${item.dateRaw || ''} ${item.days || ''} ${item.totalSubs || ''} ${item.contentEn || ''} ${item.contentZh || ''} ${item.subGoal || ''} ${item.daysReached || ''} ${item.topGifterRank || ''} ${item.topGifterDescEn || ''} ${item.topGifterDescZh || ''} ${sheetName}`.toLowerCase()
+                        rawString: `${item.dateRaw || ''} ${item.days || ''} ${item.totalSubs || ''} ${item.contentEn || ''} ${item.contentZh || ''} ${item.subGoal || ''} ${item.daysReached || ''} ${item.topGifterRank || ''} ${item.topGifterDescEn || ''} ${item.topGifterDescZh || ''} ${item.noteEn || ''} ${item.noteZh || ''} ${sheetName}`.toLowerCase()
                     }));
                 });
-                return results;
+
+                return { results, orderMap };
             },
 
             fetchJsonp: function(url) {
@@ -220,26 +253,42 @@
                 });
             },
 
+            applyPayload: function(rawResults, isLiveUpdate = false) {
+                const { results, orderMap } = this.normalizeResults(rawResults);
+                const sortedSheets = sortSheetNames(
+                    Object.keys(results).filter(k => results[k].length > 0),
+                    orderMap
+                );
+
+                this.dataBySheet = results;
+                this.sheetOrderMap = orderMap;
+                this.sheets = sortedSheets;
+
+                if (sortedSheets.length > 0) {
+                    if (!isLiveUpdate || !this.currentSheetFilter || !this.sheets.includes(this.currentSheetFilter)) {
+                        this.currentSheetFilter = sortedSheets[0];
+                    }
+                    this.renderSheetFilters();
+                    this.render();
+                } else {
+                    this.showState('<i class="fa-regular fa-folder-open text-vmuted/50 text-4xl mb-2"></i>', 'No Subathon data found.｜目前沒有資料。');
+                }
+            },
+
             fetchData: async function() {
                 const cachedStr = localStorage.getItem(CONFIG.CACHE_KEY);
                 if (cachedStr && Object.keys(this.dataBySheet).length === 0) {
                     try {
-                        const cached = this.normalizeResults(JSON.parse(cachedStr));
-                        const sortedCached = sortSheetNames(Object.keys(cached).filter(k => cached[k].length > 0));
-                        if (sortedCached.length > 0) {
-                            this.dataBySheet = cached;
-                            this.sheets = sortedCached;
-                            this.currentSheetFilter = sortedCached[0];
-                            this.renderSheetFilters();
-                            this.render();
-                        }
+                        const parsed = JSON.parse(cachedStr);
+                        const rawCached = parsed && parsed.results ? parsed.results : parsed;
+                        this.applyPayload(rawCached, false);
                     } catch (e) {
                         console.warn(e);
                     }
                 }
 
                 if (Object.keys(this.dataBySheet).length === 0) {
-                    this.showState('<i class="fa-solid fa-circle-notch fa-spin text-2xl text-vaccent"></i>', 'Loading data, please wait…｜讀取資料請稍後...');
+                    this.showState('<i class="fa-solid fa-circle-notch fa-spin text-2xl text-vaccent"></i>', 'Loading data, please wait...｜極速讀取中...');
                 } else {
                     const syncEl = document.getElementById('sync-status');
                     if (syncEl) syncEl.classList.remove('hidden');
@@ -255,21 +304,9 @@
                         rawResults = await this.fetchJsonp(CONFIG.APPS_SCRIPT_URL);
                     }
 
-                    const results = this.normalizeResults(rawResults);
-                    const sortedSheets = sortSheetNames(Object.keys(results).filter(k => results[k].length > 0));
-                    this.dataBySheet = results;
-                    this.sheets = sortedSheets;
-                    localStorage.setItem(CONFIG.CACHE_KEY, JSON.stringify(results));
-
-                    if (sortedSheets.length > 0) {
-                        if (!this.currentSheetFilter || !this.sheets.includes(this.currentSheetFilter)) {
-                            this.currentSheetFilter = sortedSheets[0];
-                        }
-                        this.renderSheetFilters();
-                        this.render();
-                    } else {
-                        this.showState('<i class="fa-regular fa-folder-open text-vmuted/50 text-4xl mb-2"></i>', 'No Subathon data found.｜目前沒有資料。');
-                    }
+                    const { results, orderMap } = this.normalizeResults(rawResults);
+                    localStorage.setItem(CONFIG.CACHE_KEY, JSON.stringify({ results, orderMap }));
+                    this.applyPayload(results, true);
                 } catch (err) {
                     console.error(err);
                     if (Object.keys(this.dataBySheet).length === 0) {
@@ -333,6 +370,15 @@
                 const goals = data.filter(item => item.subGoal !== '');
                 const topGifters = data.filter(item => item.topGifterRank !== '');
 
+                const seenNotes = new Set();
+                const notes = data.filter(item => {
+                    if (!item.noteEn && !item.noteZh) return false;
+                    const key = `${item.noteEn}||${item.noteZh}`;
+                    if (seenNotes.has(key)) return false;
+                    seenNotes.add(key);
+                    return true;
+                });
+
                 let maxSubs = 0;
                 actualStreamDays.forEach(d => {
                     const val = parseInt(String(d.totalSubs).replace(/,/g, ''), 10);
@@ -368,7 +414,27 @@
                                 </div>
                             </div>
                         </div>
+                `;
 
+                if (notes.length > 0) {
+                    html += `
+                        <div class="flex flex-col gap-3">
+                            <h3 class="text-[16px] font-bold vtext dark:dark-mode-text flex items-center gap-2 px-1">
+                                <i class="fa-solid fa-circle-info text-vaccent"></i> Notes｜其他備註
+                            </h3>
+                            <div class="flex flex-col gap-2.5">
+                                ${notes.map(n => `
+                                    <div class="bg-amber-50/60 dark:bg-amber-950/20 border border-amber-300/70 dark:border-amber-900/40 rounded-xl px-5 py-4 flex flex-col gap-1 shadow-sm">
+                                        ${n.noteEn ? `<p class="text-[14px] font-semibold vtext dark:dark-mode-text">${n.noteEn}</p>` : ''}
+                                        ${n.noteZh ? `<p class="text-[13px] vmuted dark:dark-mode-muted">${n.noteZh}</p>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                html += `
                         <div class="flex flex-col gap-4">
                             <div class="flex items-center justify-between px-1">
                                 <h3 class="text-[16px] font-bold vtext dark:dark-mode-text flex items-center gap-2">
@@ -479,7 +545,7 @@
                             <div class="overflow-x-auto custom-scrollbar">
                                 <table class="w-full border-collapse">
                                     <thead>
-                                        <tr class="bg-vbg/60 dark:bg-black/20 border-b border-vborder/70 dark:border-[#3F3F46] text-[11px] vmuted uppercase tracking-wider text-center">
+                                        <tr class="bg-vbg/60 dark:bg-black/20 border-b border-vborder/70 dark:dark-mode-border text-[11px] vmuted uppercase tracking-wider text-center">
                                             <th class="py-4 px-4 font-semibold text-center">Date｜日期</th>
                                             <th class="py-4 px-4 font-semibold text-center">Day｜天數</th>
                                             <th class="py-4 px-4 font-semibold text-center">Total Subs｜訂閱數量</th>
