@@ -148,12 +148,14 @@
         
     <script>
         const CONFIG = {
-            SHEET_ID: "1EsEjF_uTth0fEyK6CWF7JcidPYDhuLRTj9vJtz4laeg",
-            // 未來新增年份分頁時，只需在這裡加上分頁名稱（最新的放最前面）
-            SHEET_NAMES: ["Subathon 2026", "Subathon 2025"],
+            APPS_SCRIPT_URL: "你的_WEB_APP_網址",
             REFRESH_INTERVAL: 60 * 1000,
-            CACHE_KEY: "kyrio_subathon_gsheet_v1"
+            CACHE_KEY: "kyrio_subathon_apps_v1"
         };
+
+        function sortSheetNames(names) {
+            return [...names].sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+        }
 
         const app = {
             dataBySheet: {},
@@ -175,86 +177,33 @@
                 }
             },
 
-            // 使用 Google Sheets gviz/tq JSON 端點讀取單一分頁
-            fetchSheet: async function(sheetName) {
-                const url = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&headers=1`;
-                const response = await fetch(url);
-                if (!response.ok) throw new Error(`Failed to fetch sheet: ${sheetName}`);
-                const text = await response.text();
-                const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
-                if (!jsonMatch) throw new Error(`Invalid gviz response for: ${sheetName}`);
-                const json = JSON.parse(jsonMatch[1]);
-                const table = json.table;
-                if (!table || !table.rows) return [];
-
-                return table.rows.map(row => {
-                    const cells = row.c || [];
-                    const getVal = (idx) => {
-                        const c = cells[idx];
-                        if (!c) return '';
-                        return (c.f !== undefined && c.f !== null) ? String(c.f).trim() : (c.v !== null && c.v !== undefined ? String(c.v).trim() : '');
-                    };
-                    const getRawBool = (idx) => {
-                        const c = cells[idx];
-                        if (!c) return false;
-                        return c.v === true || String(c.v).toLowerCase() === 'true' || String(c.f).toLowerCase() === 'true';
-                    };
-
-                    // 依欄位 A~M (index 0~12) 解析
-                    const dateRaw = getVal(0);
-                    const days = getVal(1);
-                    const totalSubs = getVal(2);
-                    const streamHours = getVal(3);
-                    const releaseTimeRaw = getVal(4);
-                    const completed = getRawBool(5);
-                    const subGoal = getVal(6);
-                    const contentEn = getVal(7);
-                    const contentZh = getVal(8);
-                    const daysReached = getVal(9);
-                    const topGifterRank = getVal(10);
-                    const topGifterDescEn = getVal(11);
-                    const topGifterDescZh = getVal(12);
-
-                    const rawString = `${dateRaw} ${days} ${totalSubs} ${contentEn} ${contentZh} ${subGoal} ${daysReached} ${topGifterRank} ${topGifterDescEn} ${topGifterDescZh} ${sheetName}`.toLowerCase();
-
-                    return {
+            normalizeResults: function(rawResults) {
+                const results = {};
+                Object.keys(rawResults || {}).forEach(sheetName => {
+                    results[sheetName] = (rawResults[sheetName] || []).map(item => ({
+                        ...item,
                         sheetName,
-                        dateRaw,
-                        days,
-                        totalSubs,
-                        streamHours,
-                        releaseTime: releaseTimeRaw,
-                        completed,
-                        subGoal,
-                        contentEn,
-                        contentZh,
-                        daysReached,
-                        topGifterRank,
-                        topGifterDescEn,
-                        topGifterDescZh,
-                        rawString
-                    };
-                }).filter(item =>
-                    item.dateRaw || item.days || item.subGoal || item.topGifterRank || item.contentEn
-                );
+                        rawString: `${item.dateRaw || ''} ${item.days || ''} ${item.totalSubs || ''} ${item.contentEn || ''} ${item.contentZh || ''} ${item.subGoal || ''} ${item.daysReached || ''} ${item.topGifterRank || ''} ${item.topGifterDescEn || ''} ${item.topGifterDescZh || ''} ${sheetName}`.toLowerCase()
+                    }));
+                });
+                return results;
             },
 
             fetchData: async function() {
                 const cachedStr = localStorage.getItem(CONFIG.CACHE_KEY);
                 if (cachedStr && Object.keys(this.dataBySheet).length === 0) {
                     try {
-                        const cached = JSON.parse(cachedStr);
-                        if (cached && Object.keys(cached).length > 0) {
+                        const cached = this.normalizeResults(JSON.parse(cachedStr));
+                        const sortedCached = sortSheetNames(Object.keys(cached).filter(k => cached[k].length > 0));
+                        if (sortedCached.length > 0) {
                             this.dataBySheet = cached;
-                            this.sheets = CONFIG.SHEET_NAMES.filter(name => this.dataBySheet[name]);
-                            if (!this.currentSheetFilter && this.sheets.length > 0) {
-                                this.currentSheetFilter = this.sheets[0];
-                            }
+                            this.sheets = sortedCached;
+                            this.currentSheetFilter = sortedCached[0];
                             this.renderSheetFilters();
                             this.render();
                         }
                     } catch (e) {
-                        console.warn("Cache parse error", e);
+                        console.warn(e);
                     }
                 }
 
@@ -266,29 +215,29 @@
                 }
 
                 try {
-                    const results = {};
-                    await Promise.all(CONFIG.SHEET_NAMES.map(async (name) => {
-                        results[name] = await this.fetchSheet(name);
-                    }));
+                    const res = await fetch(CONFIG.APPS_SCRIPT_URL);
+                    if (!res.ok) throw new Error('Network error');
+                    const rawResults = await res.json();
+                    const results = this.normalizeResults(rawResults);
 
+                    const sortedSheets = sortSheetNames(Object.keys(results).filter(k => results[k].length > 0));
                     this.dataBySheet = results;
-                    this.sheets = CONFIG.SHEET_NAMES.filter(name => results[name] && results[name].length > 0);
+                    this.sheets = sortedSheets;
                     localStorage.setItem(CONFIG.CACHE_KEY, JSON.stringify(results));
 
-                    if (!this.currentSheetFilter && this.sheets.length > 0) {
-                        this.currentSheetFilter = this.sheets[0];
-                    }
-
-                    if (this.sheets.length > 0) {
+                    if (sortedSheets.length > 0) {
+                        if (!this.currentSheetFilter || !this.sheets.includes(this.currentSheetFilter)) {
+                            this.currentSheetFilter = sortedSheets[0];
+                        }
                         this.renderSheetFilters();
                         this.render();
                     } else {
                         this.showState('<i class="fa-regular fa-folder-open text-vmuted/50 text-4xl mb-2"></i>', 'No Subathon data found.｜目前沒有資料。');
                     }
                 } catch (err) {
-                    console.error("Fetch Error:", err);
+                    console.error(err);
                     if (Object.keys(this.dataBySheet).length === 0) {
-                        this.showState('<i class="fa-solid fa-triangle-exclamation text-rose-600 dark:text-rose-400 text-3xl"></i>', 'Data load failed. Please refresh.｜讀取失敗，請確認試算表權限為「知道連結的任何人可檢視」。');
+                        this.showState('<i class="fa-solid fa-triangle-exclamation text-rose-600 text-3xl"></i>', 'Data load failed. Please refresh.｜讀取失敗，請重新整理。');
                     }
                 } finally {
                     const syncEl = document.getElementById('sync-status');
@@ -343,7 +292,6 @@
                     return;
                 }
 
-                // 過濾出每日數據（排除合併儲存格的「No stream 休息」重複計入天數）
                 const dailyLogs = data.filter(item => item.dateRaw && item.days);
                 const actualStreamDays = dailyLogs.filter(item => !item.days.toLowerCase().includes('no stream') && !item.days.includes('休息'));
                 const goals = data.filter(item => item.subGoal !== '');
