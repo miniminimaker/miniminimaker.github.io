@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-TW" class="h-full">
 <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kyrio Cifer Hub</title>
+    <title>🔥 Kyrio Cifer's Subathon Archive</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Castoro+Titling&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <script>
         tailwind.config = { 
             darkMode: 'media', 
@@ -23,210 +21,543 @@
                         vtext: '#4F4538',
                         vmuted: '#8C8273',
                         vaccent: '#B45309',
+                        vlink: '#B45309',
+                        vtranslate: '#658C59',
                     }
                 } 
             } 
         }
     </script>
+
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #F0EBE3; color: #4F4538; overflow-x: hidden; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #F0EBE3; 
+            color: #4F4538; 
+            overflow-x: hidden; 
+            scroll-behavior: smooth; 
+        }
+        
+        .glass-panel { 
+            background-color: #F9F8F4; 
+            backdrop-filter: none; 
+        }
+        
         @media (prefers-color-scheme: dark) {
             .dark-mode-bg { background-color: #1C1917 !important; }
             .dark-mode-card { background-color: #27272A !important; }
             .dark-mode-text { color: #E7E5E4 !important; }
             .dark-mode-muted { color: #A1A1AA !important; }
             .dark-mode-border { border-color: #3F3F46 !important; }
+            .glass-panel { background-color: #1C1917 !important; }
         }
-        .interactive-card {
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .interactive-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 28px -6px rgba(79, 69, 56, 0.08);
-            border-color: #D6D0C4;
-        }
+        
+        .custom-scrollbar::-webkit-scrollbar { height: 4px; width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #E1DCD2; border-radius: 10px; }
+        
         @media (prefers-color-scheme: dark) {
-            .interactive-card:hover {
-                box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.3);
-                border-color: #52525B;
-            }
+            .custom-scrollbar::-webkit-scrollbar-thumb { background: #3F3F46; }
+        }
+        
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
         }
     </style>
 </head>
 <body class="flex flex-col min-h-screen dark:dark-mode-bg transition-colors duration-300 selection:bg-vaccent/20">
-    <main class="flex-1 w-full max-w-[960px] mx-auto pt-16 sm:pt-20 px-5 sm:px-8 pb-20 flex flex-col items-center">
-        <section class="text-center mb-12 sm:mb-16 flex flex-col items-center w-full">
-            <div class="w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] rounded-[28px] bg-white dark:bg-black/20 p-2 shadow-sm border border-vborder/60 dark:dark-mode-border mb-5 flex items-center justify-center transition-transform hover:scale-105 duration-300">
-                <img src="logo.png" alt="Kyrio Cifer Logo" class="w-full h-full object-contain rounded-2xl" onerror="this.style.display='none'">
+    <header class="border-b border-vborder/50 dark:dark-mode-border glass-panel sticky top-0 z-30 px-6 py-[18px] flex flex-wrap gap-4 items-center justify-between shadow-sm/5">
+        <div class="flex items-center space-x-4">
+            <a href="https://miniminimaker.github.io/kyriocifer/" class="w-11 h-11 rounded-xl bg-[#F8F5EF] border border-[#E5DED3] flex items-center justify-center overflow-hidden hover:opacity-90 transition-opacity">
+                <img src="../logo.png" alt="Logo" class="w-9 h-9 object-contain" onerror="this.src='https://placehold.co/36x36/F0EBE3/4F4538?text=KC'">
+            </a>
+            <div class="flex flex-col">
+                <h1 class="text-[18px] sm:text-[20px] font-bold vtext dark:dark-mode-text leading-[1.25] flex items-center">
+                    <span>🔥 Kyrio Cifer's Subathon Archive</span>
+                </h1>
+                <p class="text-[12px] font-normal vmuted dark:dark-mode-muted mt-[4px] leading-[1.4]">
+                    ‒‒‒‒‒ Made with ♡ by <a href="https://x.com/miniminimaker" target="_blank" class="text-vaccent hover:opacity-80 transition-opacity">miniminimaker</a>
+                </p>
             </div>
-            <h2 class="text-[26px] sm:text-[34px] vtext dark:dark-mode-text mb-2 tracking-wide flex items-center justify-center gap-2" style="font-family: 'Castoro Titling', serif; font-weight: 400;">
-                <span class="text-[18px] sm:text-[22px]">🥀🖤</span>Kyrio Cifer Hub
-            </h2>
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-vborder/30 dark:bg-zinc-800/50 border border-vborder/40 dark:dark-mode-border">
-                <span class="w-1.5 h-1.5 rounded-full bg-vaccent animate-pulse"></span>
-                <p class="text-[12px] sm:text-[13px] vmuted dark:dark-mode-muted font-medium tracking-wide">
-                    Updated Occasionally｜不定期更新
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-[1400px] w-full mx-auto p-6 md:p-12 flex flex-col gap-12">
+        <section class="flex flex-col gap-4">
+            <div class="space-y-0.5">
+                <p class="text-[17px] font-medium vtext dark:dark-mode-text leading-[1.55]">
+                    Archive of Kyrio Cifer’s Subathon milestones, rewards, and daily progress.
+                </p>
+                <p class="text-[15px] font-normal vtext dark:dark-mode-text leading-[1.6]">
+                    收錄Kyrio Cifer歷年訂閱馬拉松的目標里程碑、排行獎勵與每日數據紀錄。
+                </p>
+            </div>
+            <div class="space-y-0.5">
+                <p class="text-[12px] font-normal vmuted dark:dark-mode-muted leading-[1.5]">
+                    This is an unofficial website for reference only.
+                </p>
+                <p class="text-[12px] font-normal vmuted dark:dark-mode-muted leading-[1.5]">
+                    本網站為非官方網站，僅供參考。
+                </p>
+            </div>
+            <div class="space-y-0.5">
+                <p class="text-[12px] font-normal vmuted dark:dark-mode-muted leading-[1.5]">
+                    Please let me know if you spot any errors or incorrect information.
+                </p>
+                <p class="text-[12px] font-normal vmuted dark:dark-mode-muted leading-[1.5]">
+                    如發現資料錯誤或需要更正，歡迎聯繫通知。
                 </p>
             </div>
         </section>
 
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 w-full">
-            <!-- 1. Get to Know Kyrio Cifer -->
-            <a href="https://miniminimaker.github.io/kyriocifer/about/" class="interactive-card bg-vcard dark:dark-mode-card border border-vborder/70 dark:dark-mode-border rounded-[20px] p-6 flex flex-col justify-between shadow-sm relative overflow-hidden group outline-none focus-visible:ring-2 focus-visible:ring-vaccent focus-visible:ring-offset-2 focus-visible:ring-offset-vbg">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-vaccent/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110 duration-500"></div>
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="text-[20px] w-12 h-12 bg-vbg dark:bg-black/30 rounded-2xl flex items-center justify-center border border-vborder/40 dark:dark-mode-border shadow-inner group-hover:scale-105 transition-transform">
-                            ✨
-                        </div>
-                        <div class="w-8 h-8 rounded-full bg-vborder/30 dark:bg-zinc-800 flex items-center justify-center text-vmuted group-hover:bg-vaccent group-hover:text-white transition-all">
-                            <span class="text-sm font-sans transform group-hover:translate-x-0.5 transition-transform">→</span>
-                        </div>
-                    </div>
-                    <h3 class="text-[17px] sm:text-[18px] font-bold vtext dark:dark-mode-text mb-1 tracking-tight group-hover:text-vaccent transition-colors">
-                        Get to Know Kyrio Cifer
-                    </h3>
-                    <p class="text-[13px] vmuted dark:dark-mode-muted tracking-wide font-normal">
-                        認識Kyrio Cifer
-                    </p>
-                </div>
-            </a>
+        <div class="flex flex-col gap-6">
+            <div class="relative group w-full">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-vmuted opacity-40 group-focus-within:text-vaccent transition-colors"></i>
+                <input type="text" id="input-search" placeholder="Search goals, rewards, dates...｜搜尋目標、獎勵、日期..."
+                    class="w-full bg-vcard dark:dark-mode-card border border-vborder dark:dark-mode-border rounded-xl pl-11 pr-4 py-3.5 text-sm focus:outline-none focus:ring-1 focus:ring-vaccent/30 focus:border-vaccent/40 transition-all placeholder-vmuted/50 vtext dark:dark-mode-text shadow-sm/30">
+            </div>
 
-            <!-- 2. Stream Archive -->
-            <a href="https://miniminimaker.github.io/kyriocifer/streams/" class="interactive-card bg-vcard dark:dark-mode-card border border-vborder/70 dark:dark-mode-border rounded-[20px] p-6 flex flex-col justify-between shadow-sm relative overflow-hidden group outline-none focus-visible:ring-2 focus-visible:ring-vaccent focus-visible:ring-offset-2 focus-visible:ring-offset-vbg">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-vaccent/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110 duration-500"></div>
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="text-[18px] w-12 h-12 bg-vbg dark:bg-black/30 rounded-2xl flex items-center justify-center border border-vborder/40 dark:dark-mode-border shadow-inner group-hover:scale-105 transition-transform">
-                            🔴
-                        </div>
-                        <div class="w-8 h-8 rounded-full bg-vborder/30 dark:bg-zinc-800 flex items-center justify-center text-vmuted group-hover:bg-vaccent group-hover:text-white transition-all">
-                            <span class="text-sm font-sans transform group-hover:translate-x-0.5 transition-transform">→</span>
-                        </div>
-                    </div>
-                    <h3 class="text-[17px] sm:text-[18px] font-bold vtext dark:dark-mode-text mb-1 tracking-tight group-hover:text-vaccent transition-colors">
-                        Stream Archive
-                    </h3>
-                    <p class="text-[13px] vmuted dark:dark-mode-muted tracking-wide font-normal">
-                        直播資訊
-                    </p>
+            <div class="flex flex-wrap items-center justify-between gap-3 text-xs vmuted dark:dark-mode-muted px-1">
+                <div id="sheet-filters" class="flex flex-wrap items-center gap-2"></div>
+                <div id="sync-status" class="font-medium hidden">
+                    <i class="fa-solid fa-cloud-arrow-down fa-fade text-vaccent mr-1"></i> Syncing in background...
                 </div>
-            </a>
+            </div>
+        </div>
 
-            <!-- 3. Stream Games Archive -->
-            <a href="https://miniminimaker.github.io/kyriocifer/games/" class="interactive-card bg-vcard dark:dark-mode-card border border-vborder/70 dark:dark-mode-border rounded-[20px] p-6 flex flex-col justify-between shadow-sm relative overflow-hidden group outline-none focus-visible:ring-2 focus-visible:ring-vaccent focus-visible:ring-offset-2 focus-visible:ring-offset-vbg">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-vaccent/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110 duration-500"></div>
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="text-[20px] w-12 h-12 bg-vbg dark:bg-black/30 rounded-2xl flex items-center justify-center border border-vborder/40 dark:dark-mode-border shadow-inner group-hover:scale-105 transition-transform">
-                            🎮
-                        </div>
-                        <div class="w-8 h-8 rounded-full bg-vborder/30 dark:bg-zinc-800 flex items-center justify-center text-vmuted group-hover:bg-vaccent group-hover:text-white transition-all">
-                            <span class="text-sm font-sans transform group-hover:translate-x-0.5 transition-transform">→</span>
-                        </div>
-                    </div>
-                    <h3 class="text-[17px] sm:text-[18px] font-bold vtext dark:dark-mode-text mb-1 tracking-tight group-hover:text-vaccent transition-colors">
-                        Stream Games Archive
-                    </h3>
-                    <p class="text-[13px] vmuted dark:dark-mode-muted tracking-wide font-normal">
-                        直播遊戲列表
-                    </p>
+        <div id="subathon-container" class="flex flex-col gap-4 min-h-[300px] mb-8">
+            <div id="state-message" class="py-24 text-center bg-vcard dark:dark-mode-card rounded-xl border border-vborder/70 dark:dark-mode-border shadow-sm">
+                <div class="flex flex-col items-center justify-center gap-3">
+                    <i class="fa-solid fa-circle-notch fa-spin text-2xl text-vaccent"></i>
+                    <span class="text-sm font-medium vtext dark:dark-mode-text">Loading data, please wait...｜讀取資料中...</span>
                 </div>
-            </a>
-             <!-- 4. Subathon Archive -->
-            <a href="https://miniminimaker.github.io/kyriocifer/subathon/" class="interactive-card bg-vcard dark:dark-mode-card border border-vborder/70 dark:dark-mode-border rounded-[20px] p-6 flex flex-col justify-between shadow-sm relative overflow-hidden group outline-none focus-visible:ring-2 focus-visible:ring-vaccent focus-visible:ring-offset-2 focus-visible:ring-offset-vbg">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-vaccent/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110 duration-500"></div>
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="text-[20px] w-12 h-12 bg-vbg dark:bg-black/30 rounded-2xl flex items-center justify-center border border-vborder/40 dark:dark-mode-border shadow-inner group-hover:scale-105 transition-transform">
-                            🔥
-                        </div>
-                        <div class="w-8 h-8 rounded-full bg-vborder/30 dark:bg-zinc-800 flex items-center justify-center text-vmuted group-hover:bg-vaccent group-hover:text-white transition-all">
-                            <span class="text-sm font-sans transform group-hover:translate-x-0.5 transition-transform">→</span>
-                        </div>
-                    </div>
-                    <h3 class="text-[17px] sm:text-[18px] font-bold vtext dark:dark-mode-text mb-1 tracking-tight group-hover:text-vaccent transition-colors">
-                        Subathon Archive
-                    </h3>
-                    <p class="text-[13px] vmuted dark:dark-mode-muted tracking-wide font-normal">
-                        訂閱馬拉松紀錄
-                    </p>
-                </div>
-            </a>
-            
-            <!-- 5. ASMR | Patreon -->
-            <a href="https://miniminimaker.github.io/kyriocifer/asmr/" class="interactive-card bg-vcard dark:dark-mode-card border border-vborder/70 dark:dark-mode-border rounded-[20px] p-6 flex flex-col justify-between shadow-sm relative overflow-hidden group outline-none focus-visible:ring-2 focus-visible:ring-vaccent focus-visible:ring-offset-2 focus-visible:ring-offset-vbg">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-vaccent/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110 duration-500"></div>
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="text-[20px] w-12 h-12 bg-vbg dark:bg-black/30 rounded-2xl flex items-center justify-center border border-vborder/40 dark:dark-mode-border shadow-inner group-hover:scale-105 transition-transform">
-                            🎙️
-                        </div>
-                        <div class="w-8 h-8 rounded-full bg-vborder/30 dark:bg-zinc-800 flex items-center justify-center text-vmuted group-hover:bg-vaccent group-hover:text-white transition-all">
-                            <span class="text-sm font-sans transform group-hover:translate-x-0.5 transition-transform">→</span>
-                        </div>
-                    </div>
-                    <h3 class="text-[17px] sm:text-[18px] font-bold vtext dark:dark-mode-text mb-1 tracking-tight group-hover:text-vaccent transition-colors">
-                        ASMR｜Patreon
-                    </h3>
-                    <p class="text-[13px] vmuted dark:dark-mode-muted tracking-wide font-normal">
-                        語音與贊助內容
-                    </p>
-                </div>
-            </a>
- <!-- 6. Stream Music Playlist -->
-            <a href="https://miniminimaker.github.io/kyriocifer/music/" class="interactive-card bg-vcard dark:dark-mode-card border border-vborder/70 dark:dark-mode-border rounded-[20px] p-6 flex flex-col justify-between shadow-sm relative overflow-hidden group outline-none focus-visible:ring-2 focus-visible:ring-vaccent focus-visible:ring-offset-2 focus-visible:ring-offset-vbg">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-vaccent/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110 duration-500"></div>
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="text-[18px] w-12 h-12 bg-vbg dark:bg-black/30 rounded-2xl flex items-center justify-center border border-vborder/40 dark:dark-mode-border shadow-inner group-hover:scale-105 transition-transform">
-                            🎵
-                        </div>
-                        <div class="w-8 h-8 rounded-full bg-vborder/30 dark:bg-zinc-800 flex items-center justify-center text-vmuted group-hover:bg-vaccent group-hover:text-white transition-all">
-                            <span class="text-sm font-sans transform group-hover:translate-x-0.5 transition-transform">→</span>
-                        </div>
-                    </div>
-                    <h3 class="text-[17px] sm:text-[18px] font-bold vtext dark:dark-mode-text mb-1 tracking-tight group-hover:text-vaccent transition-colors">
-                        Stream Music Playlist
-                    </h3>
-                    <p class="text-[13px] vmuted dark:dark-mode-muted tracking-wide font-normal">
-                        直播音樂清單
-                    </p>
-                </div>
-            </a>
-            
-            <!-- 7. miniminiproject -->
-            <a href="https://kyriory.carrd.co/" target="_blank" rel="noopener noreferrer" class="interactive-card md:col-span-2 bg-vcard dark:dark-mode-card border border-vborder/70 dark:dark-mode-border rounded-[20px] p-6 flex flex-col sm:flex-row sm:items-center justify-between shadow-sm relative overflow-hidden group outline-none focus-visible:ring-2 focus-visible:ring-vaccent focus-visible:ring-offset-2 focus-visible:ring-offset-vbg">
-                <div class="absolute top-0 right-0 w-48 h-48 bg-vaccent/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110 duration-500"></div>
-                <div class="flex items-center gap-4 mb-4 sm:mb-0">
-                    <div class="text-[20px] w-12 h-12 bg-vbg dark:bg-black/30 rounded-2xl flex items-center justify-center border border-vborder/40 dark:dark-mode-border shadow-inner group-hover:scale-105 transition-transform flex-shrink-0">
-                        ☀️
-                    </div>
-                    <div>
-                        <h3 class="text-[17px] sm:text-[18px] font-bold vtext dark:dark-mode-text mb-0.5 tracking-tight group-hover:text-vaccent transition-colors">
-                            miniminiproject
-                        </h3>
-                        <p class="text-[13px] vmuted dark:dark-mode-muted tracking-wide font-normal">
-                            minimini粉絲企劃
-                        </p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2 self-end sm:self-center">
-                    <div class="w-8 h-8 rounded-full bg-vborder/30 dark:bg-zinc-800 flex items-center justify-center text-vmuted group-hover:bg-vaccent group-hover:text-white transition-all">
-                        <span class="text-sm font-sans transform group-hover:translate-x-0.5 transition-transform">→</span>
-                    </div>
-                </div>
-            </a>
-        </section>
+            </div>
+        </div>
     </main>
 
     <footer class="py-10 px-6 border-t border-vborder/50 dark:dark-mode-border text-center mt-auto">
-        <p class="text-[12px] font-normal vmuted dark:dark-mode-muted leading-[1.4]">
-            &copy; 2026
-            <a href="https://x.com/miniminimaker" target="_blank" rel="noopener noreferrer" class="text-vaccent hover:opacity-80 transition-opacity ml-1 font-medium">
+        <p class="text-[12px] font-normal vmuted dark:dark-mode-muted mt-[4px] leading-[1.4]">
+            &copy; 
+            <a href="https://x.com/miniminimaker" target="_blank" rel="noopener noreferrer" class="text-vaccent hover:opacity-80 transition-opacity">
                 miniminimaker
             </a>
         </p>
     </footer>
+        
+    <script>
+        const CONFIG = {
+            SHEET_ID: "1EsEjF_uTth0fEyK6CWF7JcidPYDhuLRTj9vJtz4laeg",
+            // 未來新增年份分頁時，只需在這裡加上分頁名稱（最新的放最前面）
+            SHEET_NAMES: ["Subathon 2026", "Subathon 2025"],
+            REFRESH_INTERVAL: 60 * 1000,
+            CACHE_KEY: "kyrio_subathon_gsheet_v1"
+        };
+
+        const app = {
+            dataBySheet: {},
+            sheets: [],
+            currentSheetFilter: null,
+            searchQuery: "",
+            refreshTimer: null,
+
+            init: function() {
+                this.fetchData();
+                this.startAutoRefresh();
+
+                const searchInput = document.getElementById('input-search');
+                if (searchInput) {
+                    searchInput.addEventListener('input', (e) => {
+                        this.searchQuery = e.target.value.toLowerCase().trim();
+                        this.render();
+                    });
+                }
+            },
+
+            // 使用 Google Sheets gviz/tq JSON 端點讀取單一分頁
+            fetchSheet: async function(sheetName) {
+                const url = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&headers=1`;
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`Failed to fetch sheet: ${sheetName}`);
+                const text = await response.text();
+                const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
+                if (!jsonMatch) throw new Error(`Invalid gviz response for: ${sheetName}`);
+                const json = JSON.parse(jsonMatch[1]);
+                const table = json.table;
+                if (!table || !table.rows) return [];
+
+                return table.rows.map(row => {
+                    const cells = row.c || [];
+                    const getVal = (idx) => {
+                        const c = cells[idx];
+                        if (!c) return '';
+                        return (c.f !== undefined && c.f !== null) ? String(c.f).trim() : (c.v !== null && c.v !== undefined ? String(c.v).trim() : '');
+                    };
+                    const getRawBool = (idx) => {
+                        const c = cells[idx];
+                        if (!c) return false;
+                        return c.v === true || String(c.v).toLowerCase() === 'true' || String(c.f).toLowerCase() === 'true';
+                    };
+
+                    // 依欄位 A~M (index 0~12) 解析
+                    const dateRaw = getVal(0);
+                    const days = getVal(1);
+                    const totalSubs = getVal(2);
+                    const streamHours = getVal(3);
+                    const releaseTimeRaw = getVal(4);
+                    const completed = getRawBool(5);
+                    const subGoal = getVal(6);
+                    const contentEn = getVal(7);
+                    const contentZh = getVal(8);
+                    const daysReached = getVal(9);
+                    const topGifterRank = getVal(10);
+                    const topGifterDescEn = getVal(11);
+                    const topGifterDescZh = getVal(12);
+
+                    const rawString = `${dateRaw} ${days} ${totalSubs} ${contentEn} ${contentZh} ${subGoal} ${daysReached} ${topGifterRank} ${topGifterDescEn} ${topGifterDescZh} ${sheetName}`.toLowerCase();
+
+                    return {
+                        sheetName,
+                        dateRaw,
+                        days,
+                        totalSubs,
+                        streamHours,
+                        releaseTime: releaseTimeRaw,
+                        completed,
+                        subGoal,
+                        contentEn,
+                        contentZh,
+                        daysReached,
+                        topGifterRank,
+                        topGifterDescEn,
+                        topGifterDescZh,
+                        rawString
+                    };
+                }).filter(item =>
+                    item.dateRaw || item.days || item.subGoal || item.topGifterRank || item.contentEn
+                );
+            },
+
+            fetchData: async function() {
+                const cachedStr = localStorage.getItem(CONFIG.CACHE_KEY);
+                if (cachedStr && Object.keys(this.dataBySheet).length === 0) {
+                    try {
+                        const cached = JSON.parse(cachedStr);
+                        if (cached && Object.keys(cached).length > 0) {
+                            this.dataBySheet = cached;
+                            this.sheets = CONFIG.SHEET_NAMES.filter(name => this.dataBySheet[name]);
+                            if (!this.currentSheetFilter && this.sheets.length > 0) {
+                                this.currentSheetFilter = this.sheets[0];
+                            }
+                            this.renderSheetFilters();
+                            this.render();
+                        }
+                    } catch (e) {
+                        console.warn("Cache parse error", e);
+                    }
+                }
+
+                if (Object.keys(this.dataBySheet).length === 0) {
+                    this.showState('<i class="fa-solid fa-circle-notch fa-spin text-2xl text-vaccent"></i>', 'Loading data, please wait...｜極速讀取中...');
+                } else {
+                    const syncEl = document.getElementById('sync-status');
+                    if (syncEl) syncEl.classList.remove('hidden');
+                }
+
+                try {
+                    const results = {};
+                    await Promise.all(CONFIG.SHEET_NAMES.map(async (name) => {
+                        results[name] = await this.fetchSheet(name);
+                    }));
+
+                    this.dataBySheet = results;
+                    this.sheets = CONFIG.SHEET_NAMES.filter(name => results[name] && results[name].length > 0);
+                    localStorage.setItem(CONFIG.CACHE_KEY, JSON.stringify(results));
+
+                    if (!this.currentSheetFilter && this.sheets.length > 0) {
+                        this.currentSheetFilter = this.sheets[0];
+                    }
+
+                    if (this.sheets.length > 0) {
+                        this.renderSheetFilters();
+                        this.render();
+                    } else {
+                        this.showState('<i class="fa-regular fa-folder-open text-vmuted/50 text-4xl mb-2"></i>', 'No Subathon data found.｜目前沒有資料。');
+                    }
+                } catch (err) {
+                    console.error("Fetch Error:", err);
+                    if (Object.keys(this.dataBySheet).length === 0) {
+                        this.showState('<i class="fa-solid fa-triangle-exclamation text-rose-600 dark:text-rose-400 text-3xl"></i>', 'Data load failed. Please refresh.｜讀取失敗，請確認試算表權限為「知道連結的任何人可檢視」。');
+                    }
+                } finally {
+                    const syncEl = document.getElementById('sync-status');
+                    if (syncEl) syncEl.classList.add('hidden');
+                }
+            },
+
+            renderSheetFilters: function() {
+                const container = document.getElementById('sheet-filters');
+                if (!container) return;
+
+                if (this.sheets.length === 0) {
+                    container.innerHTML = '';
+                    return;
+                }
+
+                let html = '';
+                this.sheets.forEach(sheet => {
+                    const isActive = this.currentSheetFilter === sheet;
+                    const activeClass = isActive
+                        ? 'bg-vtext dark:bg-white text-vbg dark:text-black shadow-sm'
+                        : 'text-vmuted hover:bg-vborder/30 dark:hover:bg-white/5';
+
+                    html += `<button class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 ${activeClass}" data-sheet="${sheet}">
+                        <i class="fa-solid fa-fire-flame-curved text-xs"></i> ${sheet}
+                    </button>`;
+                });
+
+                container.innerHTML = html;
+
+                container.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.currentSheetFilter = e.currentTarget.getAttribute('data-sheet');
+                        this.renderSheetFilters();
+                        this.render();
+                    });
+                });
+            },
+
+            render: function() {
+                const container = document.getElementById('subathon-container');
+                if (!container) return;
+
+                let data = this.dataBySheet[this.currentSheetFilter] || [];
+
+                if (this.searchQuery) {
+                    data = data.filter(item => item.rawString.includes(this.searchQuery));
+                }
+
+                if (data.length === 0) {
+                    this.showState('<i class="fa-regular fa-folder-open text-vmuted/50 text-4xl mb-2"></i>', 'No matching records found.｜查無符合的資料。');
+                    return;
+                }
+
+                // 過濾出每日數據（排除合併儲存格的「No stream 休息」重複計入天數）
+                const dailyLogs = data.filter(item => item.dateRaw && item.days);
+                const actualStreamDays = dailyLogs.filter(item => !item.days.toLowerCase().includes('no stream') && !item.days.includes('休息'));
+                const goals = data.filter(item => item.subGoal !== '');
+                const topGifters = data.filter(item => item.topGifterRank !== '');
+
+                let maxSubs = 0;
+                actualStreamDays.forEach(d => {
+                    const val = parseInt(String(d.totalSubs).replace(/,/g, ''), 10);
+                    if (!isNaN(val) && val > maxSubs) maxSubs = val;
+                });
+
+                let html = `
+                    <div class="flex flex-col gap-8 fade-in">
+                        <div class="bg-vcard dark:dark-mode-card border border-vborder/70 dark:dark-mode-border rounded-2xl p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-xl bg-vaccent/10 text-vaccent flex items-center justify-center text-2xl font-bold shrink-0">
+                                    <i class="fa-solid fa-fire-flame-curved"></i>
+                                </div>
+                                <div class="flex flex-col">
+                                    <h2 class="text-[20px] md:text-[24px] font-bold vtext dark:dark-mode-text">
+                                        ${this.currentSheetFilter} 訂閱馬拉松
+                                    </h2>
+                                    <p class="text-[13px] vmuted dark:dark-mode-muted mt-1">
+                                        Tracking subscription counts and milestones throughout the event.<br>
+                                        紀錄活動期間的訂閱數以及里程碑。
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 bg-vbg/60 dark:bg-black/20 px-5 py-3 rounded-xl border border-vborder/50 dark:border-white/5 w-full md:w-auto justify-around">
+                                <div class="flex flex-col items-center">
+                                    <span class="text-[11px] uppercase tracking-wider font-semibold vmuted">Duration｜持續天數</span>
+                                    <span class="text-[18px] font-bold text-vaccent mt-0.5">${actualStreamDays.length} Days</span>
+                                </div>
+                                <div class="w-[1px] h-8 bg-vborder dark:bg-white/10"></div>
+                                <div class="flex flex-col items-center">
+                                    <span class="text-[11px] uppercase tracking-wider font-semibold vmuted">Total Subs｜總訂閱數</span>
+                                    <span class="text-[18px] font-bold vtext dark:dark-mode-text mt-0.5">${maxSubs.toLocaleString()}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-4">
+                            <div class="flex items-center justify-between px-1">
+                                <h3 class="text-[16px] font-bold vtext dark:dark-mode-text flex items-center gap-2">
+                                    <i class="fa-solid fa-trophy text-vaccent"></i> Subathon Goals｜訂閱目標
+                                </h3>
+                                <span class="text-xs vmuted">${goals.filter(r => r.completed).length} / ${goals.length} Completed</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                `;
+
+                goals.forEach(r => {
+                    const isChecked = r.completed;
+                    const cardBg = isChecked
+                        ? 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-300/70 dark:border-amber-900/40'
+                        : 'bg-vcard dark:dark-mode-card border-vborder/70 dark:dark-mode-border';
+                    const checkIcon = isChecked ? '<i class="fa-solid fa-circle-check text-amber-700 dark:text-amber-400"></i>' : '';
+                    const cleanDaysReached = r.daysReached ? r.daysReached.replace(/\n/g, ' ') : '';
+                    const daysReachedHtml = cleanDaysReached ? `<span><i class="fa-solid fa-flag-checkered text-vaccent mr-1"></i> ${cleanDaysReached}</span>` : '';
+
+                    const isUrl = r.releaseTime && (r.releaseTime.startsWith('http://') || r.releaseTime.startsWith('https://'));
+                    const linkHtml = isUrl
+                        ? `<a href="${r.releaseTime}" target="_blank" class="text-vaccent font-semibold hover:underline flex items-center gap-1 ml-auto"><i class="fa-solid fa-link text-[10px]"></i> Link</a>`
+                        : '';
+
+                    html += `
+                        <div class="${cardBg} border rounded-xl p-4 flex flex-col justify-between gap-3 shadow-sm hover:shadow transition-all relative">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[15px] font-bold text-vaccent dark:text-orange-400 bg-vaccent/10 px-2.5 py-1 rounded-lg">
+                                        ${Number(String(r.subGoal).replace(/,/g, '')).toLocaleString()} Subs
+                                    </span>
+                                </div>
+                                <div class="text-lg shrink-0 mt-0.5" title="${isChecked ? 'Completed' : 'Pending'}">
+                                    ${checkIcon}
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col gap-1">
+                                <h4 class="text-[14px] font-bold vtext dark:dark-mode-text leading-snug">${r.contentEn || 'Untitled Goal'}</h4>
+                                ${r.contentZh ? `<p class="text-[13px] vmuted dark:dark-mode-muted leading-snug">${r.contentZh}</p>` : ''}
+                            </div>
+
+                            ${(daysReachedHtml || linkHtml) ? `
+                            <div class="flex items-center justify-between pt-2 border-t border-vborder/40 dark:border-white/5 text-[11px] vmuted">
+                                ${daysReachedHtml}
+                                ${linkHtml}
+                            </div>` : ''}
+                        </div>
+                    `;
+                });
+
+                html += `
+                            </div>
+                        </div>
+                `;
+
+                if (topGifters.length > 0) {
+                    html += `
+                        <div class="flex flex-col gap-4 mt-2">
+                            <div class="flex items-center justify-between px-1">
+                                <h3 class="text-[16px] font-bold vtext dark:dark-mode-text flex items-center gap-2">
+                                    <i class="fa-solid fa-gift text-vaccent"></i> Top Gifters Rewards｜送禮排行榜獎勵
+                                </h3>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    `;
+                    topGifters.forEach(tg => {
+                        const formatLines = (text, cls) => {
+                            if (!text) return '';
+                            return String(text).split('\n')
+                                .map(line => line.trim())
+                                .filter(Boolean)
+                                .map(line => `<div class="${cls} my-0.5">${line}</div>`)
+                                .join('');
+                        };
+
+                        const enHtml = formatLines(tg.topGifterDescEn, 'text-[13px] vtext dark:dark-mode-text font-bold');
+                        const zhHtml = formatLines(tg.topGifterDescZh, 'text-[13px] vmuted dark:dark-mode-muted font-normal');
+
+                        html += `
+                            <div class="bg-vcard dark:dark-mode-card border border-vborder/70 dark:dark-mode-border rounded-xl p-5 flex flex-col gap-3 shadow-sm">
+                                <div class="text-[14px] font-bold text-vaccent dark:text-orange-400 bg-vaccent/10 px-3 py-1 rounded-lg w-fit">
+                                    ${tg.topGifterRank}
+                                </div>
+                                <div class="flex flex-col gap-1 text-[13px] pt-1 border-t border-vborder/40 dark:border-white/5">
+                                    ${enHtml}
+                                    ${zhHtml ? `<div class="mt-1 pt-1 border-t border-dashed border-vborder/40 dark:border-white/5">${zhHtml}</div>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += `
+                            </div>
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div class="flex flex-col gap-4 mt-2">
+                        <div class="flex items-center justify-between px-1">
+                            <h3 class="text-[16px] font-bold vtext dark:dark-mode-text flex items-center gap-2">
+                                <i class="fa-solid fa-chart-line text-vaccent"></i> Daily Progress Log｜每日數據
+                            </h3>
+                        </div>
+
+                        <div class="bg-vcard dark:dark-mode-card border border-vborder/70 dark:dark-mode-border rounded-xl overflow-hidden shadow-sm">
+                            <div class="overflow-x-auto custom-scrollbar">
+                                <table class="w-full border-collapse">
+                                    <thead>
+                                        <tr class="bg-vbg/60 dark:bg-black/20 border-b border-vborder/70 dark:border-[#3F3F46] text-[11px] vmuted uppercase tracking-wider text-center">
+                                            <th class="py-4 px-4 font-semibold text-center">Date｜日期</th>
+                                            <th class="py-4 px-4 font-semibold text-center">Day｜天數</th>
+                                            <th class="py-4 px-4 font-semibold text-center">Total Subs｜訂閱數量</th>
+                                            <th class="py-4 px-4 font-semibold text-center">Stream Hours｜直播總長</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-vborder/50 dark:divide-[#3F3F46] text-[12px] text-center">
+                `;
+
+                dailyLogs.forEach(row => {
+                    const isRest = row.days.toLowerCase().includes('no stream') || row.days.includes('休息');
+                    const subsDisplay = (!isRest && row.totalSubs && !isNaN(Number(String(row.totalSubs).replace(/,/g, ''))))
+                        ? Number(String(row.totalSubs).replace(/,/g, '')).toLocaleString()
+                        : (row.totalSubs || '-');
+
+                    html += `
+                        <tr class="${isRest ? 'bg-vborder/15 dark:bg-white/5 vmuted' : 'hover:bg-transparent'} transition-colors">
+                            <td class="py-4 px-4 font-medium vtext dark:dark-mode-text text-center">${row.dateRaw || '-'}</td>
+                            <td class="py-4 px-4 font-normal text-center">${row.days || '-'}</td>
+                            <td class="py-4 px-4 font-normal text-center">${isRest ? '-' : subsDisplay}</td>
+                            <td class="py-4 px-4 vmuted dark:dark-mode-muted text-center">${isRest ? '-' : (row.streamHours || '-')}</td>
+                        </tr>
+                    `;
+                });
+
+                html += `
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+
+                container.innerHTML = html;
+            },
+
+            showState: function(iconHtml, message) {
+                const container = document.getElementById('subathon-container');
+                if (container) {
+                    container.innerHTML = `
+                        <div class="py-20 text-center bg-vcard dark:dark-mode-card rounded-xl border border-vborder/70 dark:dark-mode-border shadow-sm">
+                            <div class="flex flex-col items-center justify-center gap-4 max-w-sm mx-auto">
+                                ${iconHtml}
+                                <div class="text-[14px] leading-relaxed font-medium vtext dark:dark-mode-text">${message}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+
+            startAutoRefresh: function() {
+                if (this.refreshTimer) clearInterval(this.refreshTimer);
+                this.refreshTimer = setInterval(() => {
+                    this.fetchData();
+                }, CONFIG.REFRESH_INTERVAL);
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+    </script>
 </body>
 </html>
